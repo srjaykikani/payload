@@ -35,9 +35,11 @@ const baseClass = 'collection-list'
 
 export function DefaultListView(props: ListViewClientProps) {
   const {
+    AfterBulkActions,
     AfterList,
     AfterListTable,
     beforeActions,
+    BeforeBulkActions,
     BeforeList,
     BeforeListTable,
     collectionSlug,
@@ -150,6 +152,8 @@ export function DefaultListView(props: ListViewClientProps) {
             {BeforeList}
             <Gutter className={`${baseClass}__wrap`}>
               <CollectionListHeader
+                afterBulkActions={AfterBulkActions}
+                beforeBulkActions={BeforeBulkActions}
                 collectionConfig={collectionConfig}
                 Description={
                   <div className={`${baseClass}__sub-header`}>
@@ -234,11 +238,14 @@ export function DefaultListView(props: ListViewClientProps) {
                     smallBreak ? (
                       <div className={`${baseClass}__list-selection`}>
                         <ListSelection
+                          afterBulkActions={AfterBulkActions}
+                          beforeBulkActions={BeforeBulkActions}
                           collectionConfig={collectionConfig}
                           disableBulkDelete={disableBulkDelete}
                           disableBulkEdit={disableBulkEdit}
                           label={getTranslation(collectionConfig.labels.plural, i18n)}
                           showSelectAllAcrossPages={!isGroupingBy}
+                          viewType={viewType}
                         />
                         <div className={`${baseClass}__list-selection-actions`}>
                           {enableRowSelections && typeof onBulkSelect === 'function'
