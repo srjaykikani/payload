@@ -11,8 +11,10 @@ import type { Column } from '../elements/Table.js'
 import type { Data, ViewTypes } from '../types.js'
 
 export type ListViewSlots = {
+  AfterBulkActions?: React.ReactNode[]
   AfterList?: React.ReactNode
   AfterListTable?: React.ReactNode
+  BeforeBulkActions?: React.ReactNode[]
   BeforeList?: React.ReactNode
   BeforeListTable?: React.ReactNode
   Description?: React.ReactNode
@@ -88,3 +90,15 @@ export type AfterListServerProps = AfterListClientProps & AfterListServerPropsOn
 export type AfterListTableClientProps = ListViewSlotSharedClientProps
 export type AfterListTableServerPropsOnly = {} & ListViewServerPropsOnly
 export type AfterListTableServerProps = AfterListTableClientProps & AfterListTableServerPropsOnly
+
+// BeforeBulkActions
+export type BeforeBulkActionsClientProps = ListViewSlotSharedClientProps
+export type BeforeBulkActionsServerPropsOnly = {} & ListViewServerPropsOnly
+export type BeforeBulkActionsServerProps = BeforeBulkActionsClientProps &
+  BeforeBulkActionsServerPropsOnly
+
+// AfterBulkActions
+export type AfterBulkActionsClientProps = ListViewSlotSharedClientProps
+export type AfterBulkActionsServerPropsOnly = {} & ListViewServerPropsOnly
+export type AfterBulkActionsServerProps = AfterBulkActionsClientProps &
+  AfterBulkActionsServerPropsOnly

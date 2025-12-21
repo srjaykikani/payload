@@ -24,6 +24,8 @@ const drawerBaseClass = 'list-drawer'
 
 export type ListHeaderProps = {
   Actions?: React.ReactNode[]
+  afterBulkActions?: React.ReactNode[]
+  beforeBulkActions?: React.ReactNode[]
   className?: string
   collectionConfig: ClientCollectionConfig
   Description?: React.ReactNode
@@ -51,6 +53,8 @@ export type ListHeaderProps = {
 }
 
 export const CollectionListHeader: React.FC<ListHeaderProps> = ({
+  afterBulkActions,
+  beforeBulkActions,
   className,
   collectionConfig,
   Description,
@@ -108,6 +112,8 @@ export const CollectionListHeader: React.FC<ListHeaderProps> = ({
       Actions={[
         !smallBreak && !isGroupingBy && (
           <ListSelection
+            afterBulkActions={afterBulkActions}
+            beforeBulkActions={beforeBulkActions}
             collectionConfig={collectionConfig}
             disableBulkDelete={disableBulkDelete}
             disableBulkEdit={disableBulkEdit}

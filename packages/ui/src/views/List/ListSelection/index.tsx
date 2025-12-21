@@ -13,6 +13,8 @@ import { SelectAllStatus, useSelection } from '../../../providers/Selection/inde
 import { useTranslation } from '../../../providers/Translation/index.js'
 
 export type ListSelectionProps = {
+  afterBulkActions?: React.ReactNode[]
+  beforeBulkActions?: React.ReactNode[]
   collectionConfig?: ClientCollectionConfig
   disableBulkDelete?: boolean
   disableBulkEdit?: boolean
@@ -24,6 +26,8 @@ export type ListSelectionProps = {
 }
 
 export const ListSelection: React.FC<ListSelectionProps> = ({
+  afterBulkActions,
+  beforeBulkActions,
   collectionConfig,
   disableBulkDelete,
   disableBulkEdit,
@@ -62,6 +66,11 @@ export const ListSelection: React.FC<ListSelectionProps> = ({
         ) : null,
       ].filter(Boolean)}
       SelectionActions={[
+        !isTrashView &&
+          beforeBulkActions &&
+          beforeBulkActions.map((action, index) => (
+            <Fragment key={`before-bulk-action-${index}`}>{action}</Fragment>
+          )),
         !disableBulkEdit && !isTrashView && (
           <Fragment key="bulk-actions">
             <EditMany_v4
@@ -93,6 +102,11 @@ export const ListSelection: React.FC<ListSelectionProps> = ({
             />
           </Fragment>
         ),
+        !isTrashView &&
+          afterBulkActions &&
+          afterBulkActions.map((action, index) => (
+            <Fragment key={`after-bulk-action-${index}`}>{action}</Fragment>
+          )),
         isTrashView && (
           <RestoreMany collection={collectionConfig} key="bulk-restore" viewType={viewType} />
         ),
@@ -104,7 +118,9 @@ export const ListSelection: React.FC<ListSelectionProps> = ({
             viewType={viewType}
           />
         ),
-      ].filter(Boolean)}
+      ]
+        .flat()
+        .filter(Boolean)}
     />
   )
 }

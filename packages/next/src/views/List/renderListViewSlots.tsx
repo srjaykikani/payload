@@ -1,7 +1,11 @@
 import type {
+  AfterBulkActionsClientProps,
+  AfterBulkActionsServerPropsOnly,
   AfterListClientProps,
   AfterListTableClientProps,
   AfterListTableServerPropsOnly,
+  BeforeBulkActionsClientProps,
+  BeforeBulkActionsServerPropsOnly,
   BeforeListClientProps,
   BeforeListServerPropsOnly,
   BeforeListTableClientProps,
@@ -57,6 +61,32 @@ export const renderListViewSlots = ({
         Component: listMenuItems,
         importMap: payload.importMap,
         serverProps,
+      }),
+    ]
+  }
+
+  const beforeBulkActions = collectionConfig.admin.components?.beforeBulkActions
+
+  if (Array.isArray(beforeBulkActions)) {
+    result.BeforeBulkActions = [
+      RenderServerComponent({
+        clientProps: clientProps satisfies BeforeBulkActionsClientProps,
+        Component: beforeBulkActions,
+        importMap: payload.importMap,
+        serverProps: serverProps satisfies BeforeBulkActionsServerPropsOnly,
+      }),
+    ]
+  }
+
+  const afterBulkActions = collectionConfig.admin.components?.afterBulkActions
+
+  if (Array.isArray(afterBulkActions)) {
+    result.AfterBulkActions = [
+      RenderServerComponent({
+        clientProps: clientProps satisfies AfterBulkActionsClientProps,
+        Component: afterBulkActions,
+        importMap: payload.importMap,
+        serverProps: serverProps satisfies AfterBulkActionsServerPropsOnly,
       }),
     ]
   }

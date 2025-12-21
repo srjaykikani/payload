@@ -677,12 +677,18 @@ export type {
 } from './views/index.js'
 
 export type {
+  AfterBulkActionsClientProps,
+  AfterBulkActionsServerProps,
+  AfterBulkActionsServerPropsOnly,
   AfterListClientProps,
   AfterListServerProps,
   AfterListServerPropsOnly,
   AfterListTableClientProps,
   AfterListTableServerProps,
   AfterListTableServerPropsOnly,
+  BeforeBulkActionsClientProps,
+  BeforeBulkActionsServerProps,
+  BeforeBulkActionsServerPropsOnly,
   BeforeListClientProps,
   BeforeListServerProps,
   BeforeListServerPropsOnly,
