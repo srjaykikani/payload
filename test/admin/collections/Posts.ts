@@ -21,6 +21,8 @@ export const Posts: CollectionConfig = {
     group: 'One',
     listSearchableFields: ['id', 'title', 'description', 'number'],
     components: {
+      afterBulkActions: ['/components/AfterBulkActions/index.js#AfterBulkActions'],
+      beforeBulkActions: ['/components/BeforeBulkActions/index.js#BeforeBulkActions'],
       beforeListTable: [
         '/components/ResetColumns/index.js#ResetDefaultColumnsButton',
         {
